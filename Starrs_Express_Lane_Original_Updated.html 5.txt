@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find holiday gifts, hosting ideas, and daily shopping deals at Starr’s Express Lane.">
+<title>Starr’s Express Lane — Holiday Finds & Daily Deals</title>
+<style>
+:root{--bg:#f7f7f8;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#111827;--soft:#eef2ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;gap:24px}.logo{font-weight:900;font-size:22px;letter-spacing:-.8px}.logo span{color:#4f46e5}
+.navlinks{display:flex;gap:18px;font-size:14px}.navlinks a:hover{text-decoration:underline}.search{margin-left:auto;display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:white;padding:8px 12px;width:min(310px,42vw)}.search input{border:0;outline:0;width:100%;font-size:14px}.cart{border:0;background:#111827;color:white;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer}
+.hero{padding:72px 0 44px;background:linear-gradient(135deg,#eef2ff,#fff 55%,#f5f3ff)}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}.eyebrow{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#4f46e5}.hero h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-3px;margin:12px 0 18px}.hero p{font-size:18px;line-height:1.6;color:var(--muted);max-width:650px}.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.btn{padding:13px 18px;border-radius:12px;font-weight:800;border:1px solid var(--line);background:white;cursor:pointer}.btn.primary{background:#111827;color:white;border-color:#111827}.notice{font-size:12px;color:var(--muted);margin-top:16px}.hero-card{background:#111827;color:white;border-radius:24px;padding:26px;box-shadow:0 20px 50px rgba(17,24,39,.15)}.hero-card .big{font-size:46px;font-weight:900}.hero-card p{color:#d1d5db;font-size:14px}.stat{border-top:1px solid #374151;padding-top:15px;margin-top:18px;display:flex;justify-content:space-between;font-size:13px}
+section{padding:55px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.section-head h2{font-size:30px;margin:0;letter-spacing:-1px}.section-head p{color:var(--muted);margin:6px 0 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.chip{border:1px solid var(--line);background:white;padding:9px 14px;border-radius:999px;cursor:pointer}.chip.active{background:#111827;color:white;border-color:#111827}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.pic{height:180px;background:linear-gradient(135deg,#f3f4f6,#e5e7eb);display:grid;place-items:center;font-size:54px}.info{padding:16px}.brand{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#6b7280;font-weight:800}.product h3{margin:7px 0;font-size:16px}.price{font-weight:900;font-size:18px}.product p{font-size:13px;color:var(--muted);min-height:38px}.shop{margin-top:auto;padding:0 16px 16px}.shop button{width:100%;padding:11px;border:0;border-radius:10px;background:#111827;color:white;font-weight:800;cursor:pointer}
+.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.brandbox{background:white;border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center;font-weight:800;font-size:14px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}.num{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--soft);font-weight:900;color:#4f46e5}.step h3{margin-bottom:8px}.step p{color:var(--muted);line-height:1.55;font-size:14px}
+footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footergrid{display:flex;justify-content:space-between;gap:20px}
+.empty{text-align:center;padding:50px;color:var(--muted);grid-column:1/-1}
+.deals-banner{background:#111827;color:#fff;border-radius:22px;padding:24px;margin:0 0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.deals-banner h2{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;margin:4px 0 8px}.deals-banner p{color:#d1d5db;margin:0;line-height:1.5}.deal-kicker{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:900;color:#c4b5fd}
+.countdown{display:flex;gap:8px;align-items:center}.time-box{background:#fff;color:#111827;border-radius:12px;padding:10px 12px;min-width:66px;text-align:center}.time-box strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.time-box span{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#6b7280}.deal-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.deal-pick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;min-width:0}.deal-icon{font-size:34px}.deal-pick h3{font-size:14px;margin:0 0 5px}.deal-pick p{font-size:12px;color:var(--muted);margin:0 0 8px}.deal-pick a{display:inline-block;font-size:12px;font-weight:800;text-decoration:underline}
+@media(max-width:850px){.deal-picks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.deal-picks{grid-template-columns:1fr}.countdown{width:100%;justify-content:flex-start}.time-box{min-width:0;flex:1}.deals-banner{padding:20px}}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.brands{grid-template-columns:repeat(3,1fr)}.how{grid-template-columns:1fr}.navlinks{display:none}.search{width:38vw}}
+@media(max-width:520px){.nav{gap:8px}.logo{font-size:19px}.search{width:auto;flex:1}.grid{grid-template-columns:1fr}.brands{grid-template-columns:repeat(2,1fr)}.hero{padding-top:45px}.hero h1{letter-spacing:-2px}.hero-card{display:none}}
+
+/* Starr's Express Lane: evergreen and cream, with quick-find shopping sections */
+:root{--bg:#fbfaf4;--card:#fffefa;--ink:#23352b;--muted:#66756b;--line:#e3e8dc;--accent:#315b43;--soft:#edf3e9}
+body{background:var(--bg);color:var(--ink)}
+header{background:rgba(251,250,244,.97);border-color:var(--line)}
+.logo,.logo span{color:#315b43}
+.navlinks{color:#365443}
+.navlinks a:hover{color:#1f432e}
+.hero{background:linear-gradient(135deg,#eaf1e6 0%,#fbfaf4 65%,#fffefa 100%)}
+.eyebrow,.brand{color:#426b4f}
+.hero-card{background:linear-gradient(145deg,#294d38,#477454);box-shadow:0 24px 55px #294d3822}
+.cart,.btn.primary,.shop button{background:#315b43;border-color:#315b43}
+.btn{border-color:#dce5d8}
+.deals-banner{background:linear-gradient(120deg,#294d38,#477454)}
+.deal-kicker{color:#e1edda}
+.time-box strong,.price{color:#315b43}
+.chip.active{background:#315b43;border-color:#315b43}
+.deal-pick a{color:#315b43}
+.num{background:#eaf1e6;color:#315b43}
+footer{background:#f2f4eb;border-color:var(--line)}
+.holiday-section{padding-top:42px}
+.holiday-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.holiday-card{display:flex;gap:16px;align-items:flex-start;background:#fffefa;border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 7px 22px #243b2b0a;min-width:0}
+.holiday-icon{font-size:36px;line-height:1.2}
+.holiday-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:850;color:#66816b}
+.holiday-copy h3{margin:6px 0 8px;font-size:18px;line-height:1.3}
+.holiday-copy p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.55}
+.holiday-copy a{color:#315b43;font-size:13px;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+.holiday-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px #243b2b12}
+@media(max-width:850px){.holiday-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.holiday-grid{grid-template-columns:1fr}.holiday-card{padding:18px}.holiday-section{padding-top:28px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">Starr’s <span>Express Lane</span></a>
+  <nav class="navlinks"><a href="#holiday-finds">Holiday Finds</a><a href="#deals">Daily Deals</a><a href="#shop">Shop</a><a href="#brands">Retailers</a></nav>
+  <label class="search">⌕ <input id="search" placeholder="Search products..." aria-label="Search products"></label>
+  <button class="cart" id="cart">Saved <span id="count">0</span></button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Thoughtful finds · easy shopping</div>
+  <h1>Find what you need.<br>Love what you find.</h1>
+  <p>Shop holiday gifts, hosting essentials, and everyday finds without digging through the whole store. Start with a collection or search for a product.</p>
+  <div class="cta"><a class="btn primary" href="#holiday-finds">Explore Holiday Finds</a><a class="btn" href="#deals">Shop today’s deals</a></div>
+  <div class="notice">Some links may be affiliate links. We may earn a commission on qualifying purchases at no extra cost to you. Prices and availability can change at the retailer.</div></div>
+  <div class="hero-card"><div class="big">24/7</div><p>Product discovery that can run without inventory, packing, shipping, or customer checkout on this site.</p><div class="stat"><span>Inventory held</span><strong>None</strong></div><div class="stat"><span>Merchant checkout</span><strong>Yes</strong></div><div class="stat"><span>Automation ready</span><strong>Yes</strong></div></div>
+</div></section>
+
+
+<section id="holiday-finds" class="holiday-section"><div class="wrap">
+  <div class="section-head"><div><h2>Holiday Finds</h2><p>Choose a collection and go straight to the kind of items you’re looking for.</p></div></div>
+  <div class="holiday-grid">
+    <article class="holiday-card"><div class="holiday-icon" aria-hidden="true">🎁</div><div class="holiday-copy"><span class="holiday-label">Gift ideas</span><h3>Christmas Gifts</h3><p>Ideas for family, friends, and everyone on your list.</p><a href="https://www.walmart.com/search?q=christmas+gifts" target="_blank" rel="noopener noreferrer">Browse Christmas gifts ↗</a></div></article>
+    <article class="holiday-card"><div class="holiday-icon" aria-hidden="true">🍂</div><div class="holiday-copy"><span class="holiday-label">Gather together</span><h3>Thanksgiving Table & Hosting</h3><p>Table décor, serving pieces, and hosting essentials.</p><a href="https://www.walmart.com/search?q=thanksgiving+table+decor" target="_blank" rel="noopener noreferrer">Browse table & hosting ↗</a></div></article>
+    <article class="holiday-card"><div class="holiday-icon" aria-hidden="true">📚</div><div class="holiday-copy"><span class="holiday-label">For readers</span><h3>Gifts for Book Lovers</h3><p>Bookish gifts, reading accessories, and cozy finds.</p><a href="https://www.amazon.com/s?k=gifts+for+book+lovers" target="_blank" rel="noopener noreferrer">Browse book-lover gifts ↗</a></div></article>
+  </div>
+  <p class="notice">These collection links currently open retailer search results. Replace them with your approved affiliate links before promoting them as commission-earning links.</p>
+</div></section>
+
+<section id="deals"><div class="wrap">
+  <div class="deals-banner"><div><div class="deal-kicker">Starr’s Express Lane · Deals of the Day</div><h2>Next deal rotation in</h2><p>Featured shopping picks refresh on a 12-hour cycle. Check the retailer for current prices, stock, and terms.</p></div>
+  <div class="countdown" role="timer" aria-label="Time until the next deal rotation"><div class="time-box"><strong id="timer-hours">12</strong><span>Hours</span></div><div class="time-box"><strong id="timer-minutes">00</strong><span>Minutes</span></div><div class="time-box"><strong id="timer-seconds">00</strong><span>Seconds</span></div></div></div>
+  <div class="deal-picks" id="deal-picks" aria-live="polite"></div>
+  <p class="notice">Disclosure: Starr’s Express Lane may earn a commission from qualifying affiliate purchases. Timer controls the featured-pick rotation, not the retailer’s actual sale end time. Prices and availability can change.</p>
+</div></section>
+
+<section id="shop"><div class="wrap">
+  <div class="section-head"><div><h2>Shop Featured Finds</h2><p>Use the category filters or search box to narrow the list. Choose a product to visit its retailer and check current price and availability.</p></div></div>
+  <div class="chips"><button class="chip active" data-cat="All">All</button><button class="chip" data-cat="Tech">Tech</button><button class="chip" data-cat="Home">Home</button><button class="chip" data-cat="Fitness">Fitness</button><button class="chip" data-cat="Fashion">Fashion</button><button class="chip" data-cat="Beauty">Beauty</button></div>
+  <div class="grid" id="products"></div>
+</div></section>
+
+<section id="brands"><div class="wrap"><div class="section-head"><div><h2>Merchant ecosystem</h2><p>Use only brands and affiliate programs you are authorized to promote.</p></div></div>
+<div class="brands">
+  <div class="brandbox">Apple</div><div class="brandbox">Samsung</div><div class="brandbox">Nike</div><div class="brandbox">Adidas</div><div class="brandbox">Sony</div><div class="brandbox">LEGO</div><div class="brandbox">IKEA</div><div class="brandbox">Sephora</div><div class="brandbox">Target</div><div class="brandbox">Walmart</div><div class="brandbox">Best Buy</div><div class="brandbox">Home Depot</div>
+</div></div></section>
+
+<section id="how"><div class="wrap"><div class="section-head"><div><h2>How the hands-off model works</h2><p>No warehouse required.</p></div></div>
+<div class="how">
+<div class="step"><div class="num">1</div><h3>Import</h3><p>Approved affiliate feeds or product APIs supply product information, prices, images, and merchant links.</p></div>
+<div class="step"><div class="num">2</div><h3>Publish</h3><p>Products are categorized and searchable on Starr’s Express Lane. You can let scheduled jobs refresh the catalog.</p></div>
+<div class="step"><div class="num">3</div><h3>Earn</h3><p>Customers click through to the merchant. The merchant handles payment, shipping, returns, and fulfillment; eligible commissions are paid to you.</p></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap footergrid"><div><strong>Starr’s Express Lane</strong> · Deals across major retailers.</div><div>Demo storefront. Before launch, connect approved affiliate programs, replace demo links, configure analytics, and publish required disclosures.</div></div></footer>
+
+<script>
+const products=[
+ {name:"AirPods Pro 3",brand:"Apple",cat:"Tech",price:"$249.99",icon:"🎧",desc:"Wireless earbuds with active noise cancellation.",url:"https://www.target.com/p/ap2022-true-wireless-bluetooth-headphones/-/A-85978609?afid=chatgpt"},
+ {name:"iPad (A16) 11-inch 128GB",brand:"Apple",cat:"Tech",price:"$449.99",icon:"📱",desc:"A16-powered tablet with an 11-inch display.",url:"https://www.target.com/p/apple-ipad-a16-10-9-inch-wi-fi-128gb-2025-11th-generation-blue/-/A-85966318?afid=chatgpt"},
+ {name:"Galaxy S26 Ultra 256GB",brand:"Samsung",cat:"Tech",price:"$1,279.99",icon:"📱",desc:"Unlocked flagship smartphone.",url:"https://www.bestbuy.com/product/samsung-galaxy-s26-ultra-256gb-unlocked-sky-blue/JJGRF36LTY/sku/12529774?fs=tlzeub&utm_medium=organic&utm_source=chatgpt.com"},
+ {name:"Galaxy S25 Ultra 256GB",brand:"Samsung",cat:"Tech",price:"$1,149.97",icon:"📱",desc:"Unlocked Galaxy flagship with advanced camera features.",url:"https://www.bestbuy.com/product/samsung-galaxy-s25-ultra-256gb-unlocked-titanium-black/J3ZYG25JP5/sku/10406913?fs=tlzdem&utm_medium=organic&utm_source=chatgpt.com"},
+ {name:"Free Metcon 7 Training Shoes",brand:"Nike",cat:"Fitness",price:"$114.97",icon:"👟",desc:"Flexible training shoe for strength and movement.",url:"https://www.nike.com/t/free-metcon-7-mens-training-shoes-uocNJ5bo/II7405-005?nikegos=true&utm_medium=feed"},
+ {name:"Metcon 10 Training Shoes",brand:"Nike",cat:"Fitness",price:"$129.97",icon:"👟",desc:"Stable cross-training shoe for lifting and circuits.",url:"https://www.nike.com/t/metcon-10-mens-workout-shoes-WWGl2m1D/HJ1875-006?nikegos=true&utm_medium=feed"},
+ {name:"Dropset 4 Training Shoe",brand:"adidas",cat:"Fitness",price:"$145",icon:"👟",desc:"Training shoe built for stability and explosive workouts.",url:"https://www.nordstrom.com/s/dropset-4-training-shoe-men/8885603?color=core+black%2F+grey+five%2F+black&size=14&utm_campaign=genai_shopping&utm_medium=organic&utm_source=chatgpt.com"},
+ {name:"Fenty Beauty Gloss Bomb",brand:"Sephora",cat:"Beauty",price:"$23",icon:"✨",desc:"Universal lip gloss with high shine.",url:"https://www.sephora.com/product/gloss-bomb-universal-lip-luminizer-P67988453"},
+ {name:"Rare Beauty Perfect Strokes Mascara",brand:"Sephora",cat:"Beauty",price:"$24",icon:"💄",desc:"Volumizing, lifting and lengthening mascara.",url:"https://www.sephora.com/product/rare-beauty-by-selena-gomez-perfect-strokes-universal-volumizing-mascara-P475599"},
+ {name:"LEGO Up House",brand:"LEGO",cat:"Home",price:"$47.98",icon:"🏠",desc:"598-piece Disney and Pixar building set.",url:"https://www.walmart.com/ip/LEGO-Disney-Pixar-Up-House-43217-100-Celebration-Classic-Building-Toy-Set-Kids-Movie-Fans-Ages-9-A-Fun-Gift-Anyone-Who-Loves-Creative-Play/1527935978?utm_medium=feed"},
+ {name:"LEGO Tranquil Garden",brand:"LEGO",cat:"Home",price:"$103.99",icon:"🌿",desc:"Mindful Japanese-inspired garden building project.",url:"https://www.walmart.com/ip/LEGO-Icons-Tranquil-Garden-Creative-Building-Set-A-Gift-Idea-Adult-Fans-Japanese-Zen-Gardens-Meditation-Build-Display-Home-Decor-Set-Office-10315/2983248328?utm_medium=feed"},
+ {name:"LEGO Classic Creative Brick Box",brand:"LEGO",cat:"Home",price:"$33.49",icon:"🧱",desc:"Large creative brick box for open-ended building.",url:"https://www.walmart.com/ip/LEGO-Classic-Large-Creative-Brick-Box/40996357?utm_medium=feed"},
+ {name:"Apple HomePod",brand:"Apple",cat:"Home",price:"$349.99",icon:"🔊",desc:"Smart speaker with Siri and spatial audio.",url:"https://www.bestbuy.com/product/apple-homepod-2nd-generation-smart-speaker-with-siri-white/JJGCQG9ZT5/sku/6519349?fs=tlzg0o&utm_medium=organic"},
+ {name:"LEGO Millennium Falcon",brand:"LEGO",cat:"Home",price:"$959.99",icon:"🚀",desc:"7,500-piece Star Wars collector building set.",url:"https://www.bestbuy.com/product/lego-star-wars-millennium-falcon-75192-multi/JXPLL2L288/sku/12942702?fs=tlzfk0&utm_medium=organic&utm_source=chatgpt.com"}
+];
+let category="All",saved=0;
+const el=id=>document.getElementById(id);
+function render(){
+ const q=el("search").value.toLowerCase();
+ const list=products.filter(p=>(category==="All"||p.cat===category)&&(p.name+" "+p.brand+" "+p.cat).toLowerCase().includes(q));
+ el("products").innerHTML=list.length?list.map((p,i)=>`<article class="product"><div class="pic">${p.icon}</div><div class="info"><div class="brand">${p.brand} · ${p.cat}</div><h3>${p.name}</h3><div class="price">${p.price}</div><p>${p.desc}</p></div><div class="shop"><button onclick="save(${products.indexOf(p)})">View at ${p.brand} ↗</button></div></article>`).join(""):`<div class="empty">No matching products. Try another search.</div>`;
+}
+function save(i){
+ saved++;el("count").textContent=saved;
+ const p=products[i];
+ window.open(p.url,"_blank","noopener,noreferrer");
+}
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.cat;render()});
+el("search").addEventListener("input",render);render();
+
+// Start a 12-hour cycle on first visit, persist its deadline, and reset automatically.
+const CYCLE_MS = 12 * 60 * 60 * 1000;
+const TIMER_KEY = "starrsExpressLaneDealsDeadline";
+const ROTATION_KEY = "starrsExpressLaneDealsRotation";
+function getDeadline(){
+ let deadline = Number(localStorage.getItem(TIMER_KEY));
+ if(!Number.isFinite(deadline) || deadline <= 0){ deadline = Date.now() + CYCLE_MS; localStorage.setItem(TIMER_KEY, String(deadline)); }
+ while(deadline <= Date.now()) deadline += CYCLE_MS;
+ localStorage.setItem(TIMER_KEY, String(deadline));
+ return deadline;
+}
+let dealDeadline = getDeadline();
+function renderDealPicks(){
+ const cycleNumber = Number(localStorage.getItem(ROTATION_KEY) || "0");
+ const start = ((cycleNumber % products.length) + products.length) % products.length;
+ const picks = Array.from({length:4},(_,i)=>products[(start+i)%products.length]);
+ el("deal-picks").innerHTML = picks.map(p=>`<article class="deal-pick"><div class="deal-icon">${p.icon}</div><div><h3>${p.name}</h3><p>${p.brand} · Listed price ${p.price}</p><a href="${p.url}" target="_blank" rel="noopener noreferrer">Check retailer price ↗</a></div></article>`).join("");
+}
+function tickDeals(){
+ let remaining = dealDeadline - Date.now();
+ if(remaining <= 0){
+   do { dealDeadline += CYCLE_MS; } while(dealDeadline <= Date.now());
+   localStorage.setItem(TIMER_KEY, String(dealDeadline));
+   localStorage.setItem(ROTATION_KEY, String(Number(localStorage.getItem(ROTATION_KEY) || "0") + 1));
+   renderDealPicks();
+   remaining = dealDeadline - Date.now();
+ }
+ const totalSeconds = Math.max(0,Math.floor(remaining/1000));
+ el("timer-hours").textContent = String(Math.floor(totalSeconds/3600)).padStart(2,"0");
+ el("timer-minutes").textContent = String(Math.floor((totalSeconds%3600)/60)).padStart(2,"0");
+ el("timer-seconds").textContent = String(totalSeconds%60).padStart(2,"0");
+}
+renderDealPicks();tickDeals();setInterval(tickDeals,1000);
+</script>
+</body></html>
